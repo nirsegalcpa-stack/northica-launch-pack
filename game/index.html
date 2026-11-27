@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northica Tax Tycoon — 5-minute tax practice game</title>
+<meta name="description" content="A free, five-minute browser game about running a tax practice. File returns, spot compliance traps and earn Reputation. Fictional points only — no cash value.">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F3A'/%3E%3Ctext x='32' y='44' font-family='system-ui' font-size='34' font-weight='700' fill='%23FFD45C' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="mark">N</span><span class="brandname">Northica <b>Tax Tycoon</b></span></div>
+  <button id="btnLearn" class="ghost" type="button">Tax facts</button>
+</header>
+
+<main>
+
+  <!-- ── START ─────────────────────────────────────────────── -->
+  <section id="scrStart" class="card">
+    <p class="eyebrow">Canada and the United States</p>
+    <h1>Run a tax practice for one season.</h1>
+    <p class="lead">Twelve weeks. Clients, deadlines, and a few traps that catch real preparers.
+      Everything here is a simulation: <b>no real returns are filed</b> and every point is fictional.</p>
+
+    <div class="grid">
+      <label>Your tycoon name
+        <input id="inName" maxlength="24" placeholder="e.g. TaxBoss" autocomplete="off">
+      </label>
+      <label id="wrapChapter">Your chapter
+        <select id="inChapter"></select>
+      </label>
+    </div>
+
+    <div class="seg" role="group" aria-label="Country">
+      <button type="button" class="segbtn is-on" data-country="CA">Canada</button>
+      <button type="button" class="segbtn" data-country="US">United States</button>
+    </div>
+
+    <button id="btnStart" class="primary" type="button">Start the season →</button>
+    <p class="fine">About 5 minutes · works offline · nothing you type leaves this page</p>
+  </section>
+
+  <!-- ── PLAY ──────────────────────────────────────────────── -->
+  <section id="scrPlay" class="hidden">
+    <div class="hud">
+      <div class="huditem"><span class="k">Week</span><span class="v"><b id="hudWeek">1</b>/12</span></div>
+      <div class="huditem"><span class="k">Deadline</span><span class="v" id="hudDeadline">—</span></div>
+      <div class="huditem"><span class="k">Credits</span><span class="v" id="hudCredits">0</span></div>
+      <div class="huditem"><span class="k">Reputation</span><span class="v" id="hudRep">0</span></div>
+      <div class="huditem"><span class="k">Tier</span><span class="v" id="hudTier">Trainee</span></div>
+    </div>
+
+    <article class="card client" id="cardBox" aria-live="polite">
+      <p class="eyebrow" id="cardKind">Client</p>
+      <h2 id="cardTitle">—</h2>
+      <p id="cardDesc" class="lead"></p>
+      <p class="chiprow" id="cardChips"></p>
+      <div id="cardActions" class="actions"></div>
+      <p class="note hidden" id="cardNote"></p>
+    </article>
+
+    <aside class="card log">
+      <h3>Season log</h3>
+      <ol id="logList"></ol>
+    </aside>
+  </section>
+
+  <!-- ── END ───────────────────────────────────────────────── -->
+  <section id="scrEnd" class="card hidden">
+    <p class="eyebrow">Season complete</p>
+    <h2 id="endRank">—</h2>
+    <p class="score"><b id="endScore">0</b> <span>points</span></p>
+    <p class="lead" id="endLine">—</p>
+    <div class="split">
+      <div><span class="k">Credits</span><b id="endCredits">0</b></div>
+      <div><span class="k">Reputation</span><b id="endRep">0</b></div>
+      <div><span class="k">Chapter best</span><b id="endBest">—</b></div>
+    </div>
+    <div class="actions">
+      <button id="btnCopy" class="ghost" type="button">Copy result</button>
+      <button id="btnAgain" class="primary" type="button">Play another season</button>
+    </div>
+    <p class="fine">Points are fictional and have no cash value. This game is general information, not tax, legal or financial advice, and it does not promise work, clients or income.</p>
+    <p class="cta"><a id="endCta" href="https://northica-signup.fly.dev/?utm_source=game&amp;utm_campaign=free-course-v1">Claim your free course seat →</a></p>
+  </section>
+
+</main>
+
+<!-- ── FACTS DRAWER ────────────────────────────────────────── -->
+<div id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawerpanel">
+    <button id="btnCloseDrawer" class="ghost close" type="button" aria-label="Close">✕</button>
+    <h2 id="drawerTitle">Six facts worth knowing</h2>
+    <dl id="factList"></dl>
+    <p class="fine">General information only. Rules, rates and dates change — confirm with the CRA or the IRS.</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>Northica Financial Alliance · simulation, fictional points, no cash value</span>
+  <span>No accounts · no tracking · no cookies</span>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>

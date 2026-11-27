@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Canadian Personal Income Tax Course â€” Quebec 2026</title>
+<meta name="description" content="Learn the Canadian personal income tax return from first principles to a complete Ontario return in TaxCycle â€” free, self-paced, with a certificate.">
+<link rel="canonical" href="https://northica-signup.fly.dev/ca/en/qc.html">
+<style>
+:root{--navy:#0B1F3A;--gold:#FFD45C;--ink:#1C1E21;--muted:#5B6472;--line:#E2E5EA;--paper:#F6F7F9}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+color:var(--ink);background:#fff}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;gap:10px;align-items:center}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--gold);color:var(--navy);
+display:grid;place-items:center;font-weight:800}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 12px}
+.eyebrow{color:#B8860B;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.lead{color:var(--muted);font-size:18px}
+ul{padding-left:22px}li{margin:6px 0}
+.local{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:22px 0}
+form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:26px 0}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 0}
+input,select{width:100%;padding:12px 14px;margin-top:6px;border:1px solid var(--line);
+border-radius:11px;font:inherit;background:#fff}
+button{margin-top:16px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--gold);
+color:var(--navy);font:800 16px/1 inherit;cursor:pointer}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--muted)}
+.consent input{width:auto;margin-top:2px}
+.fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;font-size:12px;color:var(--muted)}
+.msg{margin-top:12px;font-size:14px}
+a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header><span class="mark">N</span><strong>Northica Financial Alliance</strong></header>
+<main>
+<p class="eyebrow">Free course Â· Canada and the United States</p>
+<h1>Free T1 course for Quebec</h1>
+<p class="lead">Learn the Canadian personal income tax return from first principles to a complete Ontario return in TaxCycle â€” free, self-paced, with a certificate.</p>
+<ul><li>61 video lessons in 14 modules, built on CRA forms and the 2026 figures</li><li>A complete T1 return worked line by line, with CRA EFILE and RepID guidance</li><li>Certificate of Completion issued once every slide is finished</li></ul>
+<div class="local">
+<strong>What makes this jurisdiction different</strong>
+<p>Returns for Quebec residents use federal rules plus provincial credits, and sales tax here is 5% GST + 9.975% QST. Your T1 is still due 30 April; self-employed filers have until 15 June to file, but any balance owing is due 30 April. A practical course for MontrÃ©al and every community in the province.</p>
+</div>
+<form id="reg" novalidate>
+<h2 style="margin:0 0 4px;font-size:20px">Create your free account</h2>
+<p class="fine" style="margin-top:0">Four fields. No card. Course access straight away.</p>
+<label>Your full name<input name="full_name" required maxlength="80" autocomplete="name"></label>
+<label>Email address<input name="email" type="email" required autocomplete="email"></label>
+<input type="hidden" name="country" value="CA">
+<input type="hidden" name="region" value="Quebec">
+<div class="consent">
+<input type="checkbox" name="terms" required id="terms">
+<label for="terms" style="margin:0;font-weight:400">I agree to the terms and privacy policy, and understand the certificate is not a licence or a professional designation.</label>
+</div>
+<button type="submit">Start the free course â†’</button>
+<p class="msg" id="msg"></p>
+</form>
+<p class="fine" style="font-size:14px">Not sure yet? <a href="https://northica-signup.fly.dev/game/">Play the 5-minute Tax Tycoon game</a> â€” no sign-up.</p>
+<p class="fine">General information only, not tax, legal or financial advice for your situation. A certificate is issued after every slide is completed. Working as a paid preparer also requires EFILE (Canada) or PTIN (US) eligibility, including regulator suitability screening.</p>
+<footer>
+Northica Financial Alliance Â· <a href="/">All jurisdictions</a>
+</footer>
+</main>
+<script>
+const f=document.getElementById('reg');
+f.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const out=document.getElementById('msg');
+  const params=new URLSearchParams(location.search);
+  const src=params.get('utm_source')||(params.get('ref'))||(document.referrer?document.referrer.split('/')[2]:'direct');
+  const data=Object.fromEntries(new FormData(f).entries());
+  data.source=src;
+  out.textContent='Sendingâ€¦';
+  try{
+    const r=await fetch('https://northica-signup.fly.dev/api/register',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify(data)});
+    if(r.status===404){
+      out.textContent='Registration opens shortly. Please try again later.';
+      return;
+    }
+    if(r.ok){
+      const j=await r.json().catch(()=>({}));
+      if(j.token){try{localStorage.setItem('nfa_session',j.token);}catch(e){}}
+      window.__nfa_registered=true;
+      out.textContent='You are registered. Your place is saved - opening your account page…';
+      setTimeout(function(){ location.href='https://northica-signup.fly.dev/account.html'; }, 900);
+      f.reset();
+    }else{
+      out.textContent='We could not create that account. Check your details, or sign in if you already have one.';
+    }
+  }catch(err){
+    out.textContent='Registration opens shortly. Please try again later.';
+  }
+});
+</script>
+</body>
+</html>

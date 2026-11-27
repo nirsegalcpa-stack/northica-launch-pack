@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://northica-signup.fly.dev/sitemap.xml

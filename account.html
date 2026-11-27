@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your account — Northica Financial Alliance</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0B1F3A;--gold:#FFD45C;--ink:#1C1E21;--muted:#5B6472;--line:#E2E5EA;--paper:#F6F7F9}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;gap:10px;align-items:center}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800}
+main{max-width:720px;margin:0 auto;padding:30px 20px 70px}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.15;letter-spacing:-.02em;margin:10px 0 14px}
+h2{font-size:22px;margin:32px 0 10px;letter-spacing:-.01em}
+h3{font-size:17px;margin:22px 0 6px}
+.eyebrow{color:#B8860B;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.answer{background:var(--paper);border-left:4px solid var(--gold);padding:16px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+ul,ol{padding-left:22px}li{margin:7px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--paper)}
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin:30px 0}
+.cta a{display:inline-block;margin-top:10px;background:var(--gold);color:var(--navy);font-weight:800;padding:13px 18px;border-radius:11px;text-decoration:none}
+.fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;font-size:12px;color:var(--muted)}
+a{color:var(--navy)}
+</style></head><body>
+<header><span class="mark">N</span><strong>Northica Financial Alliance</strong></header>
+<main>
+<p class="eyebrow">Your account</p>
+<h1>Registration and progress</h1>
+<div id="box"><p>Loading your registration…</p></div>
+<h2>How course access works</h2>
+<p>The lessons are delivered on the Northica course platform. This page tracks the registration and the slide
+completion that the certificate depends on: <strong>every slide, then the certificate</strong>.</p>
+<p class="fine">No password is used here: this browser holds your registration session. If you registered on
+another device, register again with the same email to pick up the same record. General information only — the
+certificate is a completion record, not a licence, and paid preparer work also requires EFILE (Canada) or PTIN
+(US) eligibility, including suitability screening.</p>
+</main>
+<script>
+(async function(){
+  const box = document.getElementById('box');
+  const token = localStorage.getItem('nfa_session');
+  if(!token){ box.innerHTML = '<p>This browser has no registration session. <a href="/ca/en/on.html">Register here</a>.</p>'; return; }
+  try {
+    const r = await fetch('/api/status', { headers: { 'x-session': token } });
+    if(!r.ok){ box.innerHTML = '<p>We could not read your registration. <a href="/ca/en/on.html">Register again</a>.</p>'; return; }
+    const s = await r.json();
+    const pct = s.total ? Math.round(100 * s.completed / s.total) : 0;
+    const bar = '<div style="background:#E2E5EA;border-radius:8px;height:12px;margin:10px 0"><div style="width:' + pct + '%;background:#0B1F3A;height:12px;border-radius:8px"></div></div>';
+    box.innerHTML = '<p><strong>Registered</strong> · ' + (s.country === 'CA' ? 'Canada' : 'United States') + '</p>' +
+      '<p>Slides completed: <strong>' + s.completed + ' of ' + s.total + '</strong> (' + pct + '%)</p>' + bar +
+      (s.eligible
+        ? '<p><strong>Every slide is done.</strong> Your certificate is ready to be issued.</p>'
+        : '<p>The certificate is issued once every slide is finished. ' + (s.reasons.length ? s.reasons.join('; ') : '') + '</p>');
+  } catch (e) {
+    box.innerHTML = '<p>We could not reach the service just now. Try again in a moment.</p>';
+  }
+})();
+</script>
+</body></html>
